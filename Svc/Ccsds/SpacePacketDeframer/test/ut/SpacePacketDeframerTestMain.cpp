@@ -32,6 +32,14 @@ TEST(SpacePacketDeframer, testDeframingIncorrectLength) {
     tester.testDeframingIncorrectLength();
 }
 
+TEST(SpacePacketDeframer, testPacketShorterThanBuffer) {
+    REQUIREMENT("SVC-CCSDS-SPD-002");
+    REQUIREMENT("SVC-CCSDS-SPD-003");
+    REQUIREMENT("SVC-CCSDS-SPD-005");
+    Svc::Ccsds::SpacePacketDeframerTester tester;
+    tester.testPacketShorterThanBuffer();
+}
+
 TEST(SpacePacketDeframer, testPacketDataLengthMaxU16Overflow) {
     REQUIREMENT("SVC-CCSDS-SPD-011");
     REQUIREMENT("SVC-CCSDS-SPD-003");
